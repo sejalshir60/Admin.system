@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logs & Audit Trail</title>
+
+<style>
+
+body {
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f4f6f9;
+}
+
+.container {
+    display:flex;
+    height:100vh;
+}
+
+
+.sidebar {
+    width:230px;
+    height:100vh;
+    background: linear-gradient(180deg, #243b55, #1abc9c);
+    color:white;
+    position:fixed;
+    top:0;
+    left:0;
+    padding-top:25px;
+    display:flex;
+    flex-direction:column;
+}
+
+.sidebar h2 {
+    text-align:center;
+    margin-bottom:30px;
+    font-size:18px;
+}
+
+.sidebar a {
+    display:flex;
+    align-items:center;
+    padding:13px 20px;
+    color:white;
+    text-decoration:none;
+    font-size:14px;
+    gap:10px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: rgba(255,255,255,0.15);
+}
+
+.main {
+    margin-left:230px;
+    padding:25px;
+    overflow-y:auto;
+    flex:1;
+}
+
+.overview {
+    background:linear-gradient(135deg,#1abc9c,#243b55);
+    color:white;
+    padding:25px 30px;
+    border-radius:16px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    margin-bottom:30px;
+}
+
+.overview h1 {
+    margin:0;
+    font-size:26px;
+}
+
+.overview p {
+    margin-top:8px;
+    font-size:14px;
+    opacity:0.9;
+}
+
+
+.card {
+    background:white;
+    padding:20px;
+    border-radius:16px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.05);
+}
+
+.filters {
+    margin-bottom:15px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.filters input,
+.filters select {
+    padding:8px;
+    width:200px;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+}
+
+thead {
+    background:linear-gradient(135deg,#1abc9c,#243b55);
+    color:white;
+}
+
+th, td {
+    padding:14px;
+    text-align:left;
+    border-bottom:1px solid #e5e7eb;
+}
+
+tbody tr:hover {
+    background:#f1f5f9;
+}
+
+@media(max-width:768px){
+    .main{
+        margin-left:0;
+        padding:15px;
+    }
+    .sidebar{
+        width:230px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    
+    <div class="sidebar">
+    <h2>Admin Panel</h2>
+
+    <a href="dashboard.html"><span>🏠</span>Admin Dashboard</a>
+    <a href="farmer.html"><span>👨‍🌾</span>Farmer Management</a>
+    <a href="buyer.html"><span>🛒</span>Buyer Management</a>
+
+    <a href="inventory.html"><span>📦</span>Inventory Control</a>
+    <a href="pricing.html"><span>💰</span>Pricing & Prediction</a>
+    <a href="weather.html"><span>☁️</span>Weather & Alerts</a>
+
+    <a href="reports.html"><span>📊</span>Reports & Analytics</a>
+    <a href="users.html"><span>👤</span>User Management</a>
+    <a href="logs.html"><span>🧾</span>Logs & Audit Trail</a>
+
+    <a href="#" onclick="logout(); return false;"><span>🚪</span>Logout</a>
+</div>
+
+
+    
+    <div class="main">
+
+        
+        <div class="overview">
+            <h1>Logs & Audit Trail</h1>
+            <p>Track system activity and user actions across the platform</p>
+        </div>
+
+        
+        <div class="filters">
+            <input type="date">
+            <select>
+                <option>User</option>
+                <option>Admin</option>
+                <option>Farmer</option>
+                <option>Buyer</option>
+            </select>
+            <select>
+                <option>Action</option>
+                <option>Login</option>
+                <option>Update</option>
+                <option>Delete</option>
+                <option>Order</option>
+            </select>
+        </div>
+
+        
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Date</th>
+                        <th>User</th>
+                        <th>Action</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>10:45 AM</td>
+                        <td>18-Jan-2026</td>
+                        <td>Admin</td>
+                        <td>Login</td>
+                        <td>Successful login</td>
+                    </tr>
+                    <tr>
+                        <td>11:20 AM</td>
+                        <td>18-Jan-2026</td>
+                        <td>Farmer A</td>
+                        <td>Added Product</td>
+                        <td>Wheat (50kg)</td>
+                    </tr>
+                    <tr>
+                        <td>12:10 PM</td>
+                        <td>18-Jan-2026</td>
+                        <td>Buyer B</td>
+                        <td>Placed Order</td>
+                        <td>Order ID #2341</td>
+                    </tr>
+                    <tr>
+                        <td>01:05 PM</td>
+                        <td>18-Jan-2026</td>
+                        <td>Admin</td>
+                        <td>Updated User</td>
+                        <td>Blocked Buyer C</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function logout(){
+    alert("You have been logged out!");
+    window.location.href = "admin.html";
+}
+</script>
+
+</body>
+</html>
